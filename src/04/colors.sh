@@ -5,13 +5,6 @@ arr[1]=$second_color
 arr[2]=$third_color
 arr[3]=$fourth_color
 
-for i in 0 1 2 3; do
-    if [[ ${arr[i]} -lt 1 || ${arr[i]} -gt 6 ]]; then
-        echo "Wrong parameters (input from 1 to 6)!"
-        exit 1
-    fi
-done
-
 if [[ ${arr[0]} -eq ${arr[1]} ]]; then
     echo "Text and background can't be the same color, call script again!"
     exit 1
@@ -102,27 +95,28 @@ for i in 0 1 2 3; do
     fi
 done
 
+default_color_name=("red" "blue" "purple" "white")
 
 if [[ $defaultColor -eq 1 ]]; then
-    echo "Column 1 background = default (${color[0]})"
+    echo "Column 1 background = default (${default_color_name[0]})"
 else
     echo "Column 1 background = ${arr[0]} (${color[0]})"
 fi
 
 if [[ $defaultColor -eq 1 ]]; then
-    echo "Column 1 font color = default (${color[1]})"
+    echo "Column 1 font color = default (${default_color_name[1]})"
 else
-    echo "Column 1 background = ${arr[1]} (${color[1]})"
+    echo "Column 1 font color = ${arr[1]} (${color[1]})"
 fi
 
 if [[ $defaultColor -eq 1 ]]; then
-    echo "Column 2 font color = default (${color[2]})"
+    echo "Column 2 background = default (${default_color_name[2]})"
 else
     echo "Column 2 background = ${arr[2]} (${color[2]})"
 fi
 
 if [[ $defaultColor -eq 1 ]]; then
-    echo "Column 2 font color = default (${color[3]})"
+    echo "Column 2 font color = default (${default_color_name[3]})"
 else
-    echo "Column 2 background = ${arr[3]} (${color[3]})"
+    echo "Column 2 font color = ${arr[3]} (${color[3]})"
 fi
