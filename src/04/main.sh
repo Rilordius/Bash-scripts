@@ -7,7 +7,12 @@ fi
 
 source config.cfg
 
-default_colors=("red" "blue" "purple" "white")
+default_colors=("2" "4" "5" "1")
+
+column1_background=${column1_background:-${default_colors[0]}}
+column1_font_color=${column1_font_color:-${default_colors[1]}}
+column2_background=${column2_background:-${default_colors[2]}}
+column2_font_color=${column2_font_color:-${default_colors[3]}}
 
 conf_params=("$column1_background" "$column1_font_color" "$column2_background" "$column2_font_color")
 
@@ -19,11 +24,10 @@ for param in "${conf_params[@]}"; do
     fi
 done
 
-if [[ -z "$column1_background" || -z "$column1_font_color" || -z "$column2_background" || -z "$column2_font_color" ]]; then
+defaultColor=0
+if [[ -z "$column1_background" || -z "$column1_font_color" || -z "$column2_background" || -z "$column2_font_color" ]] || [[ "$column1_background" == "${default_colors[0]}" && "$column1_font_color" == "${default_colors[1]}" && "$column2_background" == "${default_colors[2]}" && "$column2_font_color" == "${default_colors[3]}" ]]; then
     defaultColor=1
-else    
-    defaultColor=0
-fi  
+fi
 
 export first_color=$column1_background
 export second_color=$column1_font_color
